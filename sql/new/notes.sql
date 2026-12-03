@@ -136,6 +136,67 @@ select * from TEST1;
 
 
 
+select * from tablename;
+
+select * from "fruits";
+select name,qty from "fruits";
+select name,qty from "fruits" limit 1;
+select name,qty from "fruits" limit 2;
+
+-- * => wildcard
+-- pagination
+select * from batch7.employee limit 10 offset 20;
+
+-- data filter where 
+select * from batch7.employee where last_name='Wood';
+select * from batch7.employee where first_name='Mary';
+select * from batch7.employee where salary<=40000;
+select * from batch7.employee where salary=39400;
+select * from batch7.employee where salary!=39400;
+select * from batch7.employee where salary isnull;
+select * from batch7.employee where salary is null;
+select * from batch7.employee where salary is not null;
+select * from batch7.employee where emp_no=1005 or emp_no=1010;
+select * from batch7.employee where emp_no not in (1005,1010,1020,1030)
+select * from batch7.employee where emp_no in (1005,1010,1020,1030);
+select * from batch7.employee where (last_name='Wood' and first_name='Mary') or salary=39400;
+
+-- wildcard: % _ 
+select * from batch7.employee where lower(first_name) like 'ma%';
+select * from batch7.employee where first_name like 'Ma%';
+select * from batch7.employee where first_name like '%ew';
+select * from batch7.employee where first_name like 'M%w';
+
+select * from batch7.employee where first_name like 'M___';
+select * from batch7.employee where first_name like '___k';
+
+select * from batch7.employee where first_name ilike 'm___';
+select * from batch7.employee where first_name ilike '___K';
+
+select * from batch7.employee where first_name similar to '[JR]%';
+select * from batch7.employee where first_name similar to '(Joh|Ric)%';
+
+select concat('pine',' ','Apple');
+select concat(first_name,' ',last_name) from batch7.employee;
+
+select 5*7;
+select concat('Deepal',' (','erode',')');
+select concat (first_name,' (',salary,')') from batch7.employee where salary is null;
+
+select concat (first_name,salary) from batch7.employee where salary is  null;
+select concat_ws ('-',first_name,salary) from batch7.employee where salary is  null; -- accept null 
+
+select concat_ws('-',first_name,last_name) from batch7.employee;
+
+select format('Mr.%s %I',first_name,coalesce(salary,0)) from batch7.employee;
+
+-- select to_char(salary,'') from batch7.employee; conversion
+
+select first_name,upper(first_name),lower(first_name) from batch7.employee;
+-- trim ltrim , rtrim - to remove space 
+-- length()
+-- 
+
 
 
 
