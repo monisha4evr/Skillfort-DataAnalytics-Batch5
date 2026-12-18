@@ -4,7 +4,7 @@
 -- inner query -> written Inside 
 
 types 
-1. correlation subquery (inner query run based on iuter query)
+1. correlation subquery (inner query run based on outer query)
 2. non -correlation subquery (inner query run independently)
 	1. scalar subquery / single row subquery 
 	2. inline/derived subquery / multi row subquery 

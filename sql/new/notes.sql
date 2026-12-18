@@ -195,7 +195,77 @@ select format('Mr.%s %I',first_name,coalesce(salary,0)) from batch7.employee;
 select first_name,upper(first_name),lower(first_name) from batch7.employee;
 -- trim ltrim , rtrim - to remove space 
 -- length()
--- 
+-- split , join 
+
+select 100*2 as mul , 200/2 as div , 100+100 as add;
+select ceil(5.5),floor(5.6); 
+select pow(5,2);
+
+select '5' as n, cast('5' as int);
+
+select '5'+5;
+
+select * from batch7.employee;
+
+select *,salary*10/100 as percet, salary+salary*10/100 as hike from batch7.employee;
+
+select current_date;
+select current_time;
+select current_timestamp;
+
+select current_date as today, current_date - interval '1 days' as dayss;
+select current_date as today, current_date - interval '1 months' as dayss;
+select current_date as today, current_date - interval '1 years' as dayss;
+
+select current_date as today, current_date + interval '5 days' as dayss;
+
+select current_date as today,extract(day from current_date),
+extract (month from current_date),
+extract (year from current_date);
+
+select current_timestamp as today,
+extract(day from current_timestamp),
+extract(minute from current_timestamp),
+extract(Hours from current_timestamp);
+
+select '2026-12-04' :: timestamp;
+-- date_truc 
+
+-- order by --> to sort ASC ,DESC
+select * from batch7.employee order by emp_no desc ;
+select * from batch7.employee order by emp_no desc limit 1 ;
+select * from batch7.employee order by emp_no desc limit 2;
+select * from batch7.employee order by emp_no desc limit 1 offset 1;
+
+CRUD - DML insert(create), update,delete , DQL - read /retrieve 
+
+select * from batch7.employee where emp_no=1031;
+
+-- update table_name set column_name=value where filtercondi;
+
+-- update batch7.employee set salary=45000 where emp_no=1030;
+-- update batch7.employee set salary=salary+500 where emp_no=1030;
+
+insert into batch7.employee values(1031,'Test','test',300);
+
+-- delete from tablename where condi 
+
+-- delete from batch7.employee where emp_no = 1031;
+
+-- aggregation 
+select * from batch7.employee;
+select max(salary),sum(salary),min(salary),avg(salary),count(salary),count(*) as tot from batch7.employee;
+
+-- group by
+select * from demo.customers;
+select city,count(*) from demo.customers group by city;
+select state,count(*) from demo.customers group by state;
+
+-- having 
+select state,count(*) as cnt from demo.customers group by state having count(*)>=10;
+
+
+
 
 
 
